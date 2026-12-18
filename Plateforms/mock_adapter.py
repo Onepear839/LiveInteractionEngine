@@ -38,6 +38,8 @@ async def main():
     print("正在连接到WebSocket服务器...")
 
     async with websockets.connect(SERVER_URI) as websocket:
+
+        await websocket.send(json.dumps({"client_type": "publisher"}))
         print("连接成功！开始模拟发送礼物事件。")
 
         while True:
