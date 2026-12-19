@@ -6,7 +6,7 @@ from Core.event_dispatcher import EventDispatcher
 
 dispatcher = EventDispatcher()
 
-HOST = "localhost"
+HOST = "127.0.0.1"
 PORT = 8765
 
 async def handle_client(websocket):
@@ -57,7 +57,7 @@ async def handle_client(websocket):
 
     finally:
         if client_type == "subscriber":
-            await dispatcher.unregister(websocket)
+            await dispatcher.unregister_client(websocket)
             print("Subscriber已断开连接")
 
 async def main():

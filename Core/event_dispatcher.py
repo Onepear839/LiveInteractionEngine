@@ -22,6 +22,8 @@ class EventDispatcher:
         for client in self.clients:
             try:
                 await client.send(message)
+                print(f"[发送成功] 目标客户端: {client.remote_address}")
+                print(f"[发送内容] {message}")
             except Exception as e:
                 print(f"发送消息给客户端 {client.remote_address} 失败: {e}")
                 disconnected_clients.add(client)
